@@ -81,10 +81,24 @@ footer{background:#102b50;color:white;text-align:center;padding:25px;margin-top:
 <p>FreeToolHub provides useful and free online tools for everyone.</p>
 </section>
 
-<section class="toolbox">
+<section class="toolbox" id="contact">
 <h2>Contact Us</h2>
-<p>For questions and suggestions, contact the website owner.</p>
+<p>Have a question, suggestion, or feedback? We would love to hear from you.</p>
+
+<form action="mailto:YOUR_EMAIL@gmail.com" method="post" enctype="text/plain">
+<label for="name">Your Name</label><br>
+<input type="text" id="name" name="Name" placeholder="Enter your name" required style="width:100%;padding:12px;margin:8px 0;"><br>
+
+<label for="email">Your Email</label><br>
+<input type="email" id="email" name="Email" placeholder="Enter your email" required style="width:100%;padding:12px;margin:8px 0;"><br>
+
+<label for="message">Your Message</label><br>
+<textarea id="message" name="Message" placeholder="Write your message" required style="width:100%;padding:12px;margin:8px 0;min-height:120px;"></textarea><br>
+
+<button type="submit" style="padding:12px 24px;cursor:pointer;">Send Message</button>
+</form>
 </section>
+
 
 <footer style="text-align:center; padding:25px; margin-top:30px;">
     <p>© 2026 FreeToolHub. All rights reserved.</p>
