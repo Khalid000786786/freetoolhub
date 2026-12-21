@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Create professional AI prompts for ChatGPT, image generators, video generators, YouTube, business, coding and education. Free English and Urdu AI Prompt Studio.">
+<meta name="theme-color" content="#102b50">
+<title>AI Prompt Studio - FreeToolHub</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f6fc;color:#172033;line-height:1.6}
+header{background:#102b50;color:white;text-align:center;padding:24px 15px}
+header h1{margin:0;font-size:30px}
+header p{margin:5px;color:#dceaff}
+nav{background:white;text-align:center;padding:13px;box-shadow:0 2px 8px #ddd}
+nav a{color:#1769aa;text-decoration:none;font-weight:bold;margin:0 12px}
+.lang{margin-top:12px}
+button{border:0;border-radius:8px;padding:11px 17px;background:#1769aa;color:white;font-size:15px;cursor:pointer}
+button:hover{background:#104e83}
+.lang button{background:white;color:#102b50;padding:7px 13px}
+.lang button.active{background:#bfe0ff}
+.hero{background:linear-gradient(120deg,#102b50,#287ac1);color:white;text-align:center;padding:35px 15px}
+.hero h2{font-size:28px;margin:0 0 8px}
+.container{max-width:950px;margin:28px auto;padding:0 15px}
+.panel{background:white;padding:23px;border-radius:15px;box-shadow:0 3px 15px #dce3ed;margin-bottom:22px}
+.panel h2{color:#174c83;margin-top:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+label{display:block;font-weight:bold;margin:10px 0 5px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #ccd5e0;border-radius:8px;font-size:16px;background:white;color:#172033}
+textarea{min-height:120px;resize:vertical}
+.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+.secondary{background:#e8f1fb;color:#174c83}
+.output{min-height:230px;background:#f0f5fc;padding:16px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid #dce5f1}
+.small{font-size:13px;color:#64748b}
+footer{background:#102b50;color:white;text-align:center;padding:22px;margin-top:35px}
+footer a{color:#dceaff}
+[hidden]{display:none!important}
+@media(max-width:650px){.grid{grid-template-columns:1fr}header h1{font-size:25px}.hero h2{font-size:23px}.panel{padding:17px}}
+</style>
+</head>
+<body>
+<header>
+<h1>✨ FreeToolHub</h1>
+<p data-en="AI Prompt Studio" data-ur="اے آئی پرامپٹ اسٹوڈیو">AI Prompt Studio</p>
+<div class="lang">
+<button id="enBtn" class="active" onclick="setLang('en')">English</button>
+<button id="urBtn" onclick="setLang('ur')">اردو</button>
+</div>
+</header>
+
+<nav>
+<a href="index.html" data-en="Home" data-ur="ہوم">Home</a>
+<a href="#builder" data-en="Prompt Builder" data-ur="پرامپٹ بنائیں">Prompt Builder</a>
+<a href="#about" data-en="About" data-ur="تعارف">About</a>
+</nav>
+
+<section class="hero">
+<h2 data-en="Create Better AI Prompts" data-ur="بہترین اے آئی پرامپٹس بنائیں">Create Better AI Prompts</h2>
+<p data-en="Build clear, detailed prompts for your favorite AI tools — free." data-ur="اپنے پسندیدہ اے آئی ٹولز کے لیے واضح اور تفصیلی پرامپٹس مفت بنائیں۔">Build clear, detailed prompts for your favorite AI tools — free.</p>
+</section>
+
+<main class="container">
+<section class="panel" id="builder">
+<h2 data-en="🚀 Prompt Builder" data-ur="🚀 پرامپٹ بلڈر">🚀 Prompt Builder</h2>
+<p data-en="Choose a category, describe your idea and create your prompt." data-ur="قسم منتخب کریں، اپنا خیال لکھیں اور پرامپٹ تیار کریں۔">Choose a category, describe your idea and create your prompt.</p>
+
+<div class="grid">
+<div>
+<label data-en="Prompt Category" data-ur="پرامپٹ کی قسم">Prompt Category</label>
+<select id="category">
+<option value="chat">ChatGPT / AI Assistant</option>
+<option value="image">AI Image Generator</option>
+<option value="video">AI Video Generator</option>
+<option value="youtube">YouTube Script</option>
+<option value="business">Business & Marketing</option>
+<option value="coding">Coding & Programming</option>
+<option value="study">Study & Education</option>
+<option value="writing">Article & Content Writing</option>
+</select>
+</div>
+<div>
+<label data-en="Output Language" data-ur="جواب کی زبان">Output Language</label>
+<select id="outputLang">
+<option value="English">English</option>
+<option value="Urdu">Urdu</option>
+<option value="Roman Urdu">Roman Urdu</option>
+<option value="Arabic">Arabic</option>
+<option value="French">French</option>
+<option value="Spanish">Spanish</option>
+</select>
+</div>
+<div>
+<label data-en="Tone / Style" data-ur="انداز">Tone / Style</label>
+<select id="tone">
+<option>Professional</option>
+<option>Friendly</option>
+<option>Creative</option>
+<option>Simple and clear</option>
+<option>Formal</option>
+<option>Persuasive</option>
+<option>Educational</option>
+</select>
+</div>
+<div>
+<label data-en="Detail Level" data-ur="تفصیل کی سطح">Detail Level</label>
+<select id="detail">
+<option value="concise">Short and concise</option>
+<option value="balanced" selected>Balanced and useful</option>
+<option value="detailed">Very detailed and comprehensive</option>
+</select>
+</div>
+</div>
+
+<label data-en="Your Topic or Idea" data-ur="آپ کا موضوع یا خیال">Your Topic or Idea</label>
+<textarea id="topic" placeholder="Example: Create a video about 5 free AI tools for students."></textarea>
+
+<label data-en="Target Audience (optional)" data-ur="کس کے لیے؟ (اختیاری)">Target Audience (optional)</label>
+<input id="audience" placeholder="Example: Students, beginners, business owners">
+
+<label data-en="Extra Instructions (optional)" data-ur="اضافی ہدایات (اختیاری)">Extra Instructions (optional)</label>
+<textarea id="extra" placeholder="Add any special requirements..."></textarea>
+
+<div class="actions">
+<button onclick="generate()" data-en="✨ Generate Prompt" data-ur="✨ پرامپٹ بنائیں">✨ Generate Prompt</button>
+<button class="secondary" onclick="clearAll()" data-en="Clear" data-ur="صاف کریں">Clear</button>
+</div>
+</section>
+
+<section class="panel">
+<h2 data-en="Your Generated Prompt" data-ur="آپ کا تیار کردہ پرامپٹ">Your Generated Prompt</h2>
+<div id="output" class="output">Your prompt will appear here...</div>
+<div class="actions">
+<button onclick="copyPrompt()" data-en="📋 Copy Prompt" data-ur="📋 کاپی کریں">📋 Copy Prompt</button>
+<button class="secondary" onclick="improve()" data-en="✨ Improve Prompt" data-ur="✨ بہتر بنائیں">✨ Improve Prompt</button>
+<button class="secondary" onclick="downloadPrompt()" data-en="⬇ Download TXT" data-ur="⬇ ڈاؤن لوڈ کریں">⬇ Download TXT</button>
+</div>
+<p id="status" class="small" aria-live="polite"></p>
+<p class="small" data-en="Note: This free version builds prompts using templates in your browser. It does not itself generate AI answers, images or videos. No AI API or paid credits are required." data-ur="نوٹ: یہ مفت ورژن براؤزر میں ٹیمپلیٹس کے ذریعے پرامپٹس بناتا ہے۔ یہ خود اے آئی جواب، تصاویر یا ویڈیوز نہیں بناتا۔ کسی API یا ادائیگی کی ضرورت نہیں۔">Note: This free version builds prompts using templates in your browser. It does not itself generate AI answers, images or videos. No AI API or paid credits are required.</p>
+</section>
+
+<section class="panel" id="about">
+<h2 data-en="About AI Prompt Studio" data-ur="اے آئی پرامپٹ اسٹوڈیو کا تعارف">About AI Prompt Studio</h2>
+<p data-en="AI Prompt Studio helps you prepare structured instructions for AI assistants, image generators, video tools, writing and coding tasks. Create a prompt and copy it into the AI service you prefer." data-ur="اے آئی پرامپٹ اسٹوڈیو آپ کو اے آئی اسسٹنٹس، تصویر اور ویڈیو بنانے والے ٹولز، تحریر اور کوڈنگ کے لیے منظم ہدایات تیار کرنے میں مدد دیتا ہے۔ پرامپٹ بنا کر اپنے پسندیدہ اے آئی ٹول میں کاپی کریں۔">AI Prompt Studio helps you prepare structured instructions for AI assistants, image generators, video tools, writing and coding tasks. Create a prompt and copy it into the AI service you prefer.</p>
+</section>
+</main>
+
+<footer>
+<p>© 2026 FreeToolHub</p>
+<a href="index.html">Home</a> |
+<a href="privacy.html">Privacy Policy</a> |
+<a href="terms.html">Terms</a> |
+<a href="disclaimer.html">Disclaimer</a>
+</footer>
+
+<script>
+let lang='en';
+let currentPrompt='';
+
+function setLang(l){
+ lang=l;
+ document.documentElement.lang=l;
+ document.documentElement.dir=l==='ur'?'rtl':'ltr';
+ document.querySelectorAll('[data-en]').forEach(e=>e.textContent=e.dataset[l]||e.dataset.en);
+ document.getElementById('enBtn').classList.toggle('active',l==='en');
+ document.getElementById('urBtn').classList.toggle('active',l==='ur');
+}
+
+function generate(){
+ const cat=document.getElementById('category').value;
+ const topic=document.getElementById('topic').value.trim();
+ const audience=document.getElementById('audience').value.trim();
+ const extra=document.getElementById('extra').value.trim();
+ const language=document.getElementById('outputLang').value;
+ const tone=document.getElementById('tone').value;
+ const detail=document.getElementById('detail').value;
+ const output=document.getElementById('output');
+
+ if(!topic){
+  document.getElementById('status').textContent=lang==='ur'?'براہ کرم اپنا موضوع لکھیں۔':'Please enter your topic or idea first.';
+  return;
+ }
+
+ const tasks={
+ chat:'Act as a knowledgeable and helpful AI assistant. Analyze the request, explain the answer clearly, organize the response with useful headings and examples, and mention uncertainty instead of inventing facts.',
+ image:'Create a detailed visual image-generation prompt. Describe the main subject, setting, composition, lighting, colors, camera perspective, visual style, atmosphere and important details. Avoid unwanted text and visual distortions.',
+ video:'Create a professional AI video-generation prompt. Describe the scene, subject movement, camera movement, environment, lighting, visual style, sequence and transition. Keep motion natural and maintain visual consistency.',
+ youtube:'Act as an experienced YouTube scriptwriter. Create an engaging video script with a strong opening hook, clear introduction, organized sections, practical examples and a memorable conclusion. Include suggestions for visuals and on-screen text.',
+ business:'Act as a business and marketing strategist. Develop a practical plan with target customers, value proposition, marketing approach, action steps, budget considerations and measurable goals. Do not invent market research or guaranteed results.',
+ coding:'Act as a senior software developer. Understand the requirements, propose a clean solution, write readable and maintainable code, explain how it works, include error handling and provide testing examples. Ask for missing technical details when necessary.',
+ study:'Act as a patient expert tutor. Explain the topic step by step using simple language, accurate examples, key definitions, a short summary and practice questions. Adjust the explanation to the learner’s level.',
+ writing:'Act as a professional content writer. Create original, useful and well-structured content with an engaging introduction, clear headings, informative details and a strong conclusion. Avoid repetition and unsupported claims.'
+ };
+
+ const detailText={
+ concise:'Keep the response concise and focused.',
+ balanced:'Provide a balanced response with useful explanations and examples.',
+ detailed:'Provide a comprehensive, well-organized response with step-by-step detail and examples.'
+ };
+
+ currentPrompt=
+`ROLE AND TASK
+${tasks[cat]}
+
+TOPIC / IDEA
+${topic}
+
+OUTPUT LANGUAGE
+Write the complete response in ${language}.
+
+TONE
+Use a ${tone.toLowerCase()} tone.
+
+TARGET AUDIENCE
+${audience||'General audience. Adapt the level to the topic.'}
+
+LEVEL OF DETAIL
+${detailText[detail]}
+
+QUALITY REQUIREMENTS
+- Be accurate, clear and useful.
+- Use headings and lists where appropriate.
+- Give practical examples when helpful.
+- Do not invent facts, statistics, sources or capabilities.
+- If important information is missing, state assumptions or ask clarifying questions.
+${extra?'\\nADDITIONAL INSTRUCTIONS\\n'+extra:''}
+
+FINAL INSTRUCTION
+Review your response for clarity, relevance and completeness before presenting it.`;
+
+ output.textContent=currentPrompt;
+ document.getElementById('status').textContent=lang==='ur'?'آپ کا پرامپٹ تیار ہے۔':'Your prompt is ready.';
+}
+
+async function copyPrompt(){
+ if(!currentPrompt){generate();if(!currentPrompt)return;}
+ try{
+  await navigator.clipboard.writeText(currentPrompt);
+  document.getElementById('status').textContent=lang==='ur'?'پرامپٹ کاپی ہو گیا!':'Prompt copied successfully!';
+ }catch(e){
+  document.getElementById('status').textContent=lang==='ur'?'کاپی دستیاب نہیں۔ پرامپٹ کو منتخب کرکے کاپی کریں۔':'Clipboard unavailable. Select the prompt and copy it manually.';
+ }
+}
+
+function improve(){
+ if(!currentPrompt){generate();if(!currentPrompt)return;}
+ currentPrompt +=
+ `
+
+ADDITIONAL QUALITY IMPROVEMENTS
+- Make the instructions more specific and actionable.
+- Remove vague wording and unnecessary repetition.
+- Check that the response follows every requirement.
+- Organize the final result for easy reading and practical use.`;
+ document.getElementById('output').textContent=currentPrompt;
+ document.getElementById('status').textContent=lang==='ur'?'پرامپٹ کی ہدایات بہتر کر دی گئی ہیں۔':'Prompt instructions have been enhanced.';
+}
+
+function downloadPrompt(){
+ if(!currentPrompt){generate();if(!currentPrompt)return;}
+ const blob=new Blob([currentPrompt],{type:'text/plain;charset=utf-8'});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement('a');
+ a.href=url;
+ a.download='freetoolhub-ai-prompt.txt';
+ a.click();
+ URL.revokeObjectURL(url);
+ document.getElementById('status').textContent=lang==='ur'?'فائل ڈاؤن لوڈ شروع ہو گئی۔':'Prompt download started.';
+}
+
+function clearAll(){
+ document.getElementById('topic').value='';
+ document.getElementById('audience').value='';
+ document.getElementById('extra').value='';
+ document.getElementById('output').textContent='Your prompt will appear here...';
+ document.getElementById('status').textContent='';
+ currentPrompt='';
+}
+</script>
+</body>
+</html>
