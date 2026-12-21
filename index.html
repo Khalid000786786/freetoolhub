@@ -4,251 +4,120 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="google-site-verification" content="D9NnlAuDWCZ5TXjNsc130jgwJMdsmJlrvUy6Wpyv5wQ" />
-<meta name="description" content="FreeToolHub offers free online tools including age calculator, image compressor and text converter.">
-<meta name="keywords" content="free online tools, age calculator, image compressor, text converter">
+<meta name="description" content="FreeToolHub provides free online calculators and useful tools: age, percentage, discount, BMI, date difference, unit conversion, image compression, text tools and QR codes.">
+<meta name="keywords" content="free online tools, age calculator, image compressor, percentage calculator, discount calculator, word counter, BMI calculator, date difference, unit converter, QR code generator">
+<meta name="theme-color" content="#102b50">
 <title>FreeToolHub - Free Online Tools</title>
-
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f4f7fb;color:#172033;line-height:1.6}
-header{background:#102b50;color:white;padding:22px 15px;text-align:center}
+:root{--navy:#102b50;--blue:#1769aa;--pale:#eef5fc;--ink:#172033;--muted:#566477}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f7fb;color:var(--ink);line-height:1.6}
+header{background:var(--navy);color:white;padding:20px 15px;text-align:center}
 header h1{margin:0;font-size:30px}
-header p{margin:5px 0 0;color:#dceaff}
-nav{background:#fff;padding:12px;text-align:center;box-shadow:0 2px 8px #ddd}
+header p{margin:4px 0 0;color:#dceaff}
+.langbar{display:flex;justify-content:center;gap:8px;margin-top:12px}
+.langbar button{padding:7px 13px;background:#fff;color:var(--navy);font-size:14px}
+.langbar button.active{background:#bfe0ff;color:#102b50}
+nav{background:white;padding:12px;text-align:center;box-shadow:0 2px 8px #ddd;position:sticky;top:0;z-index:5}
 nav a{color:#174c83;text-decoration:none;margin:0 12px;font-weight:bold}
-.hero{background:linear-gradient(120deg,#174c83,#287ac1);color:white;text-align:center;padding:55px 15px}
-.hero h2{font-size:30px;margin:0 0 10px}
-.hero p{font-size:17px;margin:0 0 22px}
-.search{width:90%;max-width:520px;padding:15px;border:0;border-radius:10px;font-size:16px}
-.container{max-width:1100px;margin:30px auto;padding:0 15px}
+.hero{background:linear-gradient(120deg,#174c83,#287ac1);color:white;text-align:center;padding:42px 15px}
+.hero h2{font-size:29px;margin:0 0 8px}
+.hero p{margin:0 0 18px}
+.search{width:90%;max-width:520px;padding:14px;border:0;border-radius:10px;font-size:16px}
+.container{max-width:1100px;margin:28px auto;padding:0 15px}
 .section-title{text-align:center;color:#174c83;margin-bottom:22px}
-.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
-.card,.toolbox,.info{background:white;padding:22px;border-radius:14px;box-shadow:0 3px 14px #dce3ed}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:17px}
+.card,.toolbox,.info{background:white;padding:20px;border-radius:14px;box-shadow:0 3px 14px #dce3ed}
 .card{text-align:center}
-.card h3{color:#174c83;margin-top:5px}
-.card p{color:#566477}
-button{background:#1769aa;color:white;border:0;padding:12px 19px;border-radius:8px;cursor:pointer;font-size:15px}
+.card h3{color:#174c83;margin:5px 0}
+.card p{color:var(--muted);min-height:48px}
+button{background:var(--blue);color:white;border:0;padding:11px 17px;border-radius:8px;cursor:pointer;font-size:15px}
 button:hover{background:#0e4e83}
-.toolbox{max-width:650px;margin:25px auto}
-.toolbox h2{color:#174c83}
-input,textarea{width:100%;padding:12px;margin:10px 0;border:1px solid #ccd5e0;border-radius:8px;font-size:16px}
-textarea{min-height:120px}
-.result{margin-top:15px;padding:12px;background:#eef5fc;border-radius:8px;overflow-wrap:anywhere}
+.toolbox{max-width:700px;margin:24px auto;scroll-margin-top:80px}
+.toolbox h2{color:#174c83;margin-top:0}
+input,textarea,select{width:100%;padding:11px;margin:7px 0 13px;border:1px solid #ccd5e0;border-radius:8px;font-size:16px;background:white;color:var(--ink)}
+textarea{min-height:115px;resize:vertical}
+label{display:block;font-weight:bold;margin-top:8px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.result{margin-top:14px;padding:12px;background:var(--pale);border-radius:8px;overflow-wrap:anywhere;min-height:42px}
+.note{font-size:13px;color:var(--muted)}
 [hidden]{display:none!important}
-.info{margin:25px 0}
-footer{background:#102b50;color:white;text-align:center;padding:25px 12px;margin-top:40px}
-footer a{color:#dceaff;text-decoration:none;margin:0 9px}
+.info{margin:24px 0}
+footer{background:var(--navy);color:white;text-align:center;padding:24px 12px;margin-top:38px}
+footer a{color:#dceaff;text-decoration:none;margin:0 8px}
 footer p{margin:8px}
-@media(max-width:600px){
-header h1{font-size:25px}
-.hero h2{font-size:25px}
-nav a{display:inline-block;margin:5px}
-}
+.toolbox[dir="rtl"]{text-align:right}
+@media(max-width:600px){header h1{font-size:25px}.hero h2{font-size:24px}nav a{display:inline-block;margin:5px}.card p{min-height:0}}
 </style>
 </head>
-
 <body>
-
 <header>
 <h1>FreeToolHub</h1>
-<p>Free Online Tools for Everyone</p>
+<p data-en="Free Online Tools for Everyone" data-ur="ہر ایک کے لیے مفت آن لائن ٹولز">Free Online Tools for Everyone</p>
+<div class="langbar"><button id="enBtn" class="active" onclick="setLanguage('en')">English</button><button id="urBtn" onclick="setLanguage('ur')">اردو</button></div>
 </header>
-
 <nav>
-<a href="#home">Home</a>
-<a href="#tools">All Tools</a>
-<a href="#about">About Us</a>
-<a href="#contact">Contact Us</a>
+<a href="#home" data-en="Home" data-ur="ہوم">Home</a>
+<a href="#tools" data-en="All Tools" data-ur="تمام ٹولز">All Tools</a>
+<a href="#about" data-en="About Us" data-ur="ہمارے بارے میں">About Us</a>
+<a href="#contact" data-en="Contact Us" data-ur="رابطہ">Contact Us</a>
 </nav>
-
 <section class="hero" id="home">
-<h2>Welcome to FreeToolHub</h2>
-<p>Useful online tools. Simple, fast and free.</p>
-<input class="search" id="searchBox" type="search" placeholder="Search for a tool..." oninput="searchTools()">
+<h2 data-en="Useful tools, made simple" data-ur="مفید ٹولز، آسان انداز میں">Useful tools, made simple</h2>
+<p data-en="Fast, free and easy-to-use tools for everyday tasks." data-ur="روزمرہ کاموں کے لیے تیز، مفت اور آسان ٹولز۔">Fast, free and easy-to-use tools for everyday tasks.</p>
+<input class="search" id="searchBox" type="search" placeholder="Search for a tool..." oninput="searchTools()" data-ph-en="Search for a tool..." data-ph-ur="ٹول تلاش کریں...">
 </section>
-
 <main class="container" id="tools">
-<h2 class="section-title">Our Free Online Tools</h2>
-
+<h2 class="section-title" data-en="Our Free Online Tools" data-ur="ہمارے مفت آن لائن ٹولز">Our Free Online Tools</h2>
 <div class="tools" id="toolCards">
-
-<div class="card" data-name="age calculator date of birth">
-<h3>🎂 Age Calculator</h3>
-<p>Calculate your exact age in years, months and days.</p>
-<button onclick="showTool('age')">Use Tool</button>
+<div class="card" data-name="age calculator date of birth عمر تاریخ پیدائش"><h3>🎂 <span data-en="Age Calculator" data-ur="عمر کیلکولیٹر">Age Calculator</span></h3><p data-en="Find your exact age in years, months and days." data-ur="اپنی عمر سال، ماہ اور دن میں معلوم کریں۔">Find your exact age in years, months and days.</p><button onclick="showTool('age')" data-en="Use Tool" data-ur="استعمال کریں">Use Tool</button></div>
+<div class="card" data-name="image compressor photo image size تصویر کمپریس"><h3>🖼️ <span data-en="Image Compressor" data-ur="تصویر کا سائز کم کریں">Image Compressor</span></h3><p data-en="Compress an image in your browser and download it." data-ur="تصویر کا سائز کم کریں اور ڈاؤن لوڈ کریں۔">Compress an image in your browser and download it.</p><button onclick="showTool('image')" data-en="Use Tool" data-ur="استعمال کریں">Use Tool</button></div>
+<div class="card" data-name="text converter uppercase lowercase ٹیکسٹ"><h3>📝 <span data-en="Text Converter" data-ur="ٹیکسٹ کنورٹر">Text Converter</span></h3><p data-en="Change English text to uppercase or lowercase." data-ur="انگریزی حروف کو بڑے یا چھوٹے حروف میں بدلیں۔">Change English text to uppercase or lowercase.</p><button onclick="showTool('text')" data-en="Use Tool" data-ur="استعمال کریں">Use Tool</button></div>
+<div class="card" data-name="percentage calculator فیصد"><h3>％ <span data-en="Percentage Calculator" data-ur="فیصد کیلکولیٹر">Percentage Calculator</span></h3><p data-en="Calculate what percentage one number is of another." data-ur="معلوم کریں ایک عدد دوسرے کا کتنے فیصد ہے۔">Calculate what percentage one number is of another.</p><button onclick="showTool('percentage')" data-en="Use Tool" data-ur="استعمال کریں">Use Tool</button></div>
+<div class="card" data-name="discount calculator sale price رعایت"><h3>🏷️ <span data-en="Discount Calculator" data-ur="ڈسکاؤنٹ کیلکولیٹر">Discount Calculator</span></h3><p data-en="Find the discount amount and final sale price." data-ur="رعایت اور آخری قیمت معلوم کریں۔">Find the discount amount and final sale price.</p><button onclick="showTool('discount')" data-en="Use Tool" data-ur="استعمال کریں">Use Tool</button></div>
+<div class="card" data-name="word character counter الفاظ حروف گنتی"><h3>🔤 <span data-en="Word & Character Counter" data-ur="الفاظ اور حروف کی گنتی">Word & Character Counter</span></h3><p data-en="Count words, characters and spaces." data-ur="الفاظ، حروف اور اسپیس گنیں۔">Count words, characters and spaces.</p><button onclick="showTool('counter')" data-en="Use Tool" data-ur="استعمال کریں">Use Tool</button></div>
+<div class="card" data-name="BMI calculator body mass index وزن قد"><h3>⚖️ <span data-en="BMI Calculator" data-ur="BMI کیلکولیٹر">BMI Calculator</span></h3><p data-en="Calculate body mass index from height and weight." data-ur="قد اور وزن سے BMI معلوم کریں۔">Calculate body mass index from height and weight.</p><button onclick="showTool('bmi')" data-en="Use Tool" data-ur="استعمال کریں">Use Tool</button></div>
+<div class="card" data-name="date difference days between dates تاریخوں کا فرق"><h3>📅 <span data-en="Date Difference" data-ur="تاریخوں کا فرق">Date Difference</span></h3><p data-en="Calculate the number of days between two dates." data-ur="دو تاریخوں کے درمیان دن معلوم کریں۔">Calculate the number of days between two dates.</p><button onclick="showTool('dateDiff')" data-en="Use Tool" data-ur="استعمال کریں">Use Tool</button></div>
+<div class="card" data-name="unit converter length weight temperature یونٹ تبدیلی"><h3>📏 <span data-en="Unit Converter" data-ur="یونٹ کنورٹر">Unit Converter</span></h3><p data-en="Convert length, weight and temperature units." data-ur="لمبائی، وزن اور درجہ حرارت تبدیل کریں۔">Convert length, weight and temperature units.</p><button onclick="showTool('unit')" data-en="Use Tool" data-ur="استعمال کریں">Use Tool</button></div>
+<div class="card" data-name="QR code generator link text کیو آر کوڈ"><h3>▦ <span data-en="QR Code Generator" data-ur="QR کوڈ جنریٹر">QR Code Generator</span></h3><p data-en="Create a QR code from text or a website link." data-ur="ٹیکسٹ یا ویب سائٹ لنک سے QR کوڈ بنائیں۔">Create a QR code from text or a website link.</p><button onclick="showTool('qr')" data-en="Use Tool" data-ur="استعمال کریں">Use Tool</button></div>
 </div>
 
-<div class="card" data-name="image compressor photo image size">
-<h3>🖼️ Image Compressor</h3>
-<p>Reduce image file size quickly and easily.</p>
-<button onclick="showTool('image')">Use Tool</button>
-</div>
+<section class="toolbox" id="age" hidden><h2 data-en="Age Calculator" data-ur="عمر کیلکولیٹر">Age Calculator</h2><label data-en="Date of birth" data-ur="تاریخ پیدائش">Date of birth</label><input type="date" id="dob"><button onclick="calculateAge()" data-en="Calculate Age" data-ur="عمر معلوم کریں">Calculate Age</button><div class="result" id="ageResult" data-en="Your age will appear here." data-ur="آپ کی عمر یہاں ظاہر ہوگی۔">Your age will appear here.</div></section>
+<section class="toolbox" id="image" hidden><h2 data-en="Image Compressor" data-ur="تصویر کا سائز کم کریں">Image Compressor</h2><label data-en="Choose an image" data-ur="تصویر منتخب کریں">Choose an image</label><input type="file" id="imageFile" accept="image/*"><label data-en="Image quality" data-ur="تصویر کا معیار">Image quality</label><select id="quality"><option value=".8">80%</option><option value=".65">65%</option><option value=".5">50%</option></select><button onclick="compressImage()" data-en="Compress & Download" data-ur="کم کریں اور ڈاؤن لوڈ کریں">Compress & Download</button><div class="result" id="imageResult">Your image result will appear here.</div><p class="note" data-en="Images are processed in your browser. Output is downloaded as JPG." data-ur="تصویر آپ کے براؤزر میں پروسیس ہوتی ہے اور JPG فائل کے طور پر ڈاؤن لوڈ ہوتی ہے۔">Images are processed in your browser. Output is downloaded as JPG.</p></section>
+<section class="toolbox" id="text" hidden><h2 data-en="Text Converter" data-ur="ٹیکسٹ کنورٹر">Text Converter</h2><textarea id="textInput" placeholder="Enter or paste your text here..." data-ph-en="Enter or paste your text here..." data-ph-ur="اپنا ٹیکسٹ یہاں لکھیں یا پیسٹ کریں..."></textarea><div class="actions"><button onclick="convertText('upper')">UPPERCASE</button><button onclick="convertText('lower')">lowercase</button><button onclick="convertText('title')" data-en="Title Case" data-ur="ہر لفظ کا پہلا حرف بڑا">Title Case</button><button onclick="copyText('textResult')" data-en="Copy" data-ur="کاپی">Copy</button></div><div class="result" id="textResult" data-en="Converted text will appear here." data-ur="تبدیل شدہ ٹیکسٹ یہاں آئے گا۔">Converted text will appear here.</div></section>
+<section class="toolbox" id="percentage" hidden><h2 data-en="Percentage Calculator" data-ur="فیصد کیلکولیٹر">Percentage Calculator</h2><label data-en="What is" data-ur="کتنے فیصد">What is</label><input type="number" id="percentValue" placeholder="Example: 25"><label data-en="of this number?" data-ur="اس عدد کا؟">of this number?</label><input type="number" id="percentTotal" placeholder="Example: 200"><button onclick="calcPercentage()" data-en="Calculate" data-ur="حساب کریں">Calculate</button><div class="result" id="percentResult"></div></section>
+<section class="toolbox" id="discount" hidden><h2 data-en="Discount Calculator" data-ur="ڈسکاؤنٹ کیلکولیٹر">Discount Calculator</h2><label data-en="Original price" data-ur="اصل قیمت">Original price</label><input type="number" min="0" id="originalPrice" placeholder="e.g. 5000"><label data-en="Discount percentage" data-ur="ڈسکاؤنٹ فیصد">Discount percentage</label><input type="number" min="0" max="100" id="discountPercent" placeholder="e.g. 20"><button onclick="calcDiscount()" data-en="Calculate discount" data-ur="ڈسکاؤنٹ معلوم کریں">Calculate discount</button><div class="result" id="discountResult"></div></section>
+<section class="toolbox" id="counter" hidden><h2 data-en="Word & Character Counter" data-ur="الفاظ اور حروف کی گنتی">Word & Character Counter</h2><textarea id="countText" oninput="updateCount()" placeholder="Type or paste text here..." data-ph-en="Type or paste text here..." data-ph-ur="یہاں ٹیکسٹ لکھیں یا پیسٹ کریں..."></textarea><div class="result" id="countResult">Words: 0 | Characters: 0 | Characters (no spaces): 0</div></section>
+<section class="toolbox" id="bmi" hidden><h2 data-en="BMI Calculator" data-ur="BMI کیلکولیٹر">BMI Calculator</h2><label data-en="Height (cm)" data-ur="قد (سینٹی میٹر)">Height (cm)</label><input type="number" min="1" id="height" placeholder="e.g. 170"><label data-en="Weight (kg)" data-ur="وزن (کلوگرام)">Weight (kg)</label><input type="number" min="1" id="weight" placeholder="e.g. 65"><button onclick="calcBMI()" data-en="Calculate BMI" data-ur="BMI معلوم کریں">Calculate BMI</button><div class="result" id="bmiResult"></div><p class="note" data-en="BMI is a general screening measure, not a medical diagnosis." data-ur="BMI صرف عمومی اسکریننگ پیمانہ ہے، طبی تشخیص نہیں۔">BMI is a general screening measure, not a medical diagnosis.</p></section>
+<section class="toolbox" id="dateDiff" hidden><h2 data-en="Date Difference Calculator" data-ur="تاریخوں کے فرق کا کیلکولیٹر">Date Difference Calculator</h2><label data-en="Start date" data-ur="ابتدائی تاریخ">Start date</label><input type="date" id="startDate"><label data-en="End date" data-ur="آخری تاریخ">End date</label><input type="date" id="endDate"><button onclick="calcDateDiff()" data-en="Calculate Difference" data-ur="فرق معلوم کریں">Calculate Difference</button><div class="result" id="dateResult"></div></section>
+<section class="toolbox" id="unit" hidden><h2 data-en="Unit Converter" data-ur="یونٹ کنورٹر">Unit Converter</h2><label data-en="Category" data-ur="قسم">Category</label><select id="unitType" onchange="updateUnits()"><option value="length">Length / لمبائی</option><option value="weight">Weight / وزن</option><option value="temp">Temperature / درجہ حرارت</option></select><label data-en="Value" data-ur="قدر">Value</label><input type="number" id="unitValue" value="1"><div class="actions"><select id="unitFrom" aria-label="From unit"></select><select id="unitTo" aria-label="To unit"></select></div><button onclick="convertUnit()" data-en="Convert" data-ur="تبدیل کریں">Convert</button><div class="result" id="unitResult"></div></section>
+<section class="toolbox" id="qr" hidden><h2 data-en="QR Code Generator" data-ur="QR کوڈ جنریٹر">QR Code Generator</h2><label data-en="Enter text or website URL" data-ur="ٹیکسٹ یا ویب سائٹ لنک لکھیں">Enter text or website URL</label><textarea id="qrText" placeholder="https://example.com"></textarea><button onclick="makeQR()" data-en="Generate QR Code" data-ur="QR کوڈ بنائیں">Generate QR Code</button><div class="result" id="qrResult"></div><p class="note" data-en="QR image generation uses an external online service. Do not enter private or sensitive information." data-ur="QR تصویر بنانے کے لیے بیرونی آن لائن سروس استعمال ہوتی ہے۔ نجی یا حساس معلومات درج نہ کریں۔">QR image generation uses an external online service. Do not enter private or sensitive information.</p></section>
 
-<div class="card" data-name="text converter uppercase lowercase">
-<h3>📝 Text Converter</h3>
-<p>Convert text into uppercase or lowercase letters.</p>
-<button onclick="showTool('text')">Use Tool</button>
-</div>
-
-</div>
-
-<div class="toolbox" id="age" hidden>
-<h2>Age Calculator</h2>
-<p>Select your date of birth:</p>
-<input type="date" id="dob">
-<button onclick="calculateAge()">Calculate Age</button>
-<div class="result" id="ageResult">Your age will appear here.</div>
-</div>
-
-<div class="toolbox" id="image" hidden>
-<h2>Image Compressor</h2>
-<p>Select an image to compress:</p>
-<input type="file" id="imageFile" accept="image/*">
-<button onclick="compressImage()">Compress Image</button>
-<div class="result" id="imageResult">Your image result will appear here.</div>
-</div>
-
-<div class="toolbox" id="text" hidden>
-<h2>Text Converter</h2>
-<textarea id="textInput" placeholder="Enter or paste your text here..."></textarea>
-<button onclick="convertText('upper')">UPPERCASE</button>
-<button onclick="convertText('lower')">lowercase</button>
-<div class="result" id="textResult">Converted text will appear here.</div>
-</div>
-
-<section class="info" id="about">
-<h2>About FreeToolHub</h2>
-<p>FreeToolHub is a free online tools website created to make everyday tasks easier. You can use our tools directly in your browser without installing software.</p>
-<h3>Why Use FreeToolHub?</h3>
-<ul>
-<li>Free and easy-to-use tools.</li>
-<li>Mobile and computer friendly design.</li>
-<li>No software installation required.</li>
-<li>Simple and user-friendly experience.</li>
-</ul>
-</section>
-
-<section class="info" id="contact">
-<h2>Contact Us</h2>
-<p>Have a question or suggestion? Send us a message.</p>
-<form action="mailto:khalidts0786@gmail.com" method="post" enctype="text/plain">
-<input type="text" name="Name" placeholder="Your Name" required>
-<input type="email" name="Email" placeholder="Your Email" required>
-<textarea name="Message" placeholder="Your Message" required></textarea>
-<button type="submit">Send Message</button>
-</form>
-<p>Email: khalidts0786@gmail.com</p>
-</section>
-
+<section class="info" id="about"><h2 data-en="About FreeToolHub" data-ur="FreeToolHub کے بارے میں">About FreeToolHub</h2><p data-en="FreeToolHub provides simple and useful online tools for everyday tasks. Use them in your browser without installing software." data-ur="FreeToolHub روزمرہ کاموں کے لیے آسان اور مفید آن لائن ٹولز فراہم کرتا ہے۔ بغیر سافٹ ویئر انسٹال کیے براؤزر میں استعمال کریں۔">FreeToolHub provides simple and useful online tools for everyday tasks. Use them in your browser without installing software.</p></section>
+<section class="info" id="contact"><h2 data-en="Contact Us" data-ur="رابطہ کریں">Contact Us</h2><p data-en="Have a question or suggestion? Email us." data-ur="کوئی سوال یا مشورہ ہے؟ ہمیں ای میل کریں۔">Have a question or suggestion? Email us.</p><p>Email: <a href="mailto:khalidts0786@gmail.com">khalidts0786@gmail.com</a></p></section>
 </main>
-
-<footer>
-<p>© 2026 FreeToolHub. All Rights Reserved.</p>
-<p>
-<a href="privacy.html">Privacy Policy</a> |
-<a href="disclaimer.html">Disclaimer</a> |
-<a href="terms.html">Terms of Service</a>
-</p>
-</footer>
-
+<footer><p>© 2026 FreeToolHub. All Rights Reserved.</p><p><a href="privacy.html">Privacy Policy</a> | <a href="disclaimer.html">Disclaimer</a> | <a href="terms.html">Terms of Service</a></p></footer>
 <script>
-function showTool(id){
-document.querySelectorAll('.toolbox').forEach(x=>x.hidden=true);
-document.getElementById(id).hidden=false;
-document.getElementById(id).scrollIntoView({behavior:'smooth'});
-}
-
-function searchTools(){
-const query=document.getElementById('searchBox').value.toLowerCase();
-document.querySelectorAll('.card').forEach(card=>{
-card.hidden=!card.dataset.name.includes(query);
-});
-}
-
-function calculateAge(){
-const value=document.getElementById('dob').value;
-const result=document.getElementById('ageResult');
-
-if(!value){
-result.textContent='Please select date of birth.';
-return;
-}
-
-const [y,m,d]=value.split('-').map(Number);
-const birth=new Date(y,m-1,d);
-const today=new Date();
-today.setHours(0,0,0,0);
-
-if(birth.getFullYear()!==y || birth.getMonth()!==m-1 ||
-birth.getDate()!==d || birth>today){
-result.textContent='Please select a valid date.';
-return;
-}
-
-let years=today.getFullYear()-y;
-let months=today.getMonth()+1-m;
-let days=today.getDate()-d;
-
-if(days<0){
-months--;
-days+=new Date(today.getFullYear(),today.getMonth(),0).getDate();
-}
-if(months<0){
-years--;
-months+=12;
-}
-
-const totalDays=Math.floor((today-birth)/86400000);
-result.textContent='Your Age: '+years+' Years, '+months+
-' Months, '+days+' Days. Total Days: '+totalDays;
-}
-
-function convertText(type){
-const value=document.getElementById('textInput').value;
-document.getElementById('textResult').textContent=
-type==='upper'?value.toUpperCase():value.toLowerCase();
-}
-
-function compressImage(){
-const file=document.getElementById('imageFile').files[0];
-const result=document.getElementById('imageResult');
-
-if(!file){
-result.textContent='Please choose an image.';
-return;
-}
-
-const reader=new FileReader();
-reader.onload=function(e){
-const img=new Image();
-img.onload=function(){
-const canvas=document.createElement('canvas');
-const scale=Math.min(1,1600/img.width,1600/img.height);
-canvas.width=img.width*scale;
-canvas.height=img.height*scale;
-canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);
-
-canvas.toBlob(function(blob){
-if(!blob){
-result.textContent='Compression failed.';
-return;
-}
-const url=URL.createObjectURL(blob);
-const a=document.createElement('a');
-a.href=url;
-a.download='compressed-image.jpg';
-a.click();
-result.textContent='Original: '+Math.round(file.size/1024)+
-' KB | Compressed: '+Math.round(blob.size/1024)+' KB';
-setTimeout(()=>URL.revokeObjectURL(url),3000);
-},'image/jpeg',0.75);
-};
-img.src=e.target.result;
-};
-reader.readAsDataURL(file);
-}
+let language='en';
+function setLanguage(lang){language=lang;document.documentElement.lang=lang;document.documentElement.dir=lang==='ur'?'rtl':'ltr';document.querySelectorAll('[data-en]').forEach(el=>{el.textContent=el.dataset[lang]||el.dataset.en});document.querySelectorAll('[data-ph-'+lang+']').forEach(el=>el.placeholder=el.getAttribute('data-ph-'+lang));document.getElementById('enBtn').classList.toggle('active',lang==='en');document.getElementById('urBtn').classList.toggle('active',lang==='ur');}
+function msg(en,ur){return language==='ur'?ur:en}
+function showTool(id){document.querySelectorAll('.toolbox').forEach(x=>x.hidden=true);const el=document.getElementById(id);el.hidden=false;el.scrollIntoView({behavior:'smooth',block:'start'});}
+function searchTools(){const q=document.getElementById('searchBox').value.toLowerCase();document.querySelectorAll('.card').forEach(c=>c.hidden=!(c.dataset.name+' '+c.innerText.toLowerCase()).toLowerCase().includes(q));}
+function calculateAge(){const v=document.getElementById('dob').value,r=document.getElementById('ageResult');if(!v){r.textContent=msg('Please select your date of birth.','اپنی تاریخ پیدائش منتخب کریں۔');return;}const [y,m,d]=v.split('-').map(Number),b=new Date(y,m-1,d),t=new Date();t.setHours(0,0,0,0);if(b.getFullYear()!==y||b.getMonth()!==m-1||b.getDate()!==d||b>t){r.textContent=msg('Please select a valid date.','درست تاریخ منتخب کریں۔');return;}let yy=t.getFullYear()-y,mm=t.getMonth()+1-m,dd=t.getDate()-d;if(dd<0){mm--;dd+=new Date(t.getFullYear(),t.getMonth(),0).getDate()}if(mm<0){yy--;mm+=12}const days=Math.floor((t-b)/86400000);r.textContent=msg(`Your age: ${yy} years, ${mm} months, ${dd} days. Total days: ${days}.`,`آپ کی عمر: ${yy} سال، ${mm} ماہ، ${dd} دن۔ کل دن: ${days}۔`);}
+function convertText(type){const v=document.getElementById('textInput').value;let out=type==='upper'?v.toUpperCase():type==='lower'?v.toLowerCase():v.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());document.getElementById('textResult').textContent=out;}
+function copyText(id){const v=document.getElementById(id).textContent;if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(v).then(()=>alert(msg('Copied!','کاپی ہو گیا!'))).catch(()=>alert(msg('Copy was not available.','کاپی نہیں ہو سکا۔')));else alert(msg('Clipboard is not supported in this browser.','اس براؤزر میں کاپی کی سہولت دستیاب نہیں۔'));}
+function compressImage(){const f=document.getElementById('imageFile').files[0],r=document.getElementById('imageResult');if(!f){r.textContent=msg('Please choose an image first.','پہلے تصویر منتخب کریں۔');return;}if(!f.type.startsWith('image/')){r.textContent=msg('Please choose a valid image.','درست تصویر منتخب کریں۔');return;}const reader=new FileReader();reader.onerror=()=>r.textContent=msg('Could not read this file.','فائل نہیں پڑھی جا سکی۔');reader.onload=e=>{const im=new Image();im.onerror=()=>r.textContent=msg('Could not open this image.','تصویر نہیں کھل سکی۔');im.onload=()=>{const scale=Math.min(1,2000/im.width,2000/im.height),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*scale));c.height=Math.max(1,Math.round(im.height*scale));c.getContext('2d').drawImage(im,0,0,c.width,c.height);c.toBlob(blob=>{if(!blob){r.textContent=msg('Compression failed.','تصویر کمپریس نہیں ہوئی۔');return;}const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='freetoolhub-compressed.jpg';a.click();r.textContent=msg(`Original: ${(f.size/1024).toFixed(1)} KB | New: ${(blob.size/1024).toFixed(1)} KB`,`اصل سائز: ${(f.size/1024).toFixed(1)} KB | نیا سائز: ${(blob.size/1024).toFixed(1)} KB`);setTimeout(()=>URL.revokeObjectURL(url),10000);},'image/jpeg',Number(document.getElementById('quality').value));};im.src=e.target.result;};reader.readAsDataURL(f);}
+function num(id){return Number(document.getElementById(id).value)}
+function calcPercentage(){const a=document.getElementById('percentValue').value,b=document.getElementById('percentTotal').value,r=document.getElementById('percentResult');if(a===''||b===''||!Number.isFinite(+a)||!Number.isFinite(+b)){r.textContent=msg('Enter both valid numbers.','دونوں درست اعداد درج کریں۔');return;}if(+b===0){r.textContent=msg('The second number cannot be zero.','دوسرا عدد صفر نہیں ہو سکتا۔');return;}r.textContent=msg(`${a} is ${(Number(a)/Number(b)*100).toFixed(2)}% of ${b}.`,` ${b} میں ${a} کا حصہ ${(Number(a)/Number(b)*100).toFixed(2)} فیصد ہے۔`);}
+function calcDiscount(){const p=document.getElementById('originalPrice').value,d=document.getElementById('discountPercent').value,r=document.getElementById('discountResult');if(p===''||d===''||+p<0||+d<0||+d>100){r.textContent=msg('Enter a price of 0 or more and discount from 0 to 100%.','قیمت صفر یا اس سے زیادہ اور ڈسکاؤنٹ 0 سے 100 فیصد تک درج کریں۔');return;}const save=+p*+d/100;r.textContent=msg(`You save: ${save.toFixed(2)} | Final price: ${(p-save).toFixed(2)}`,`آپ کی بچت: ${save.toFixed(2)} | آخری قیمت: ${(p-save).toFixed(2)}`);}
+function updateCount(){const s=document.getElementById('countText').value,w=s.trim()?s.trim().split(/\s+/u).length:0,c=[...s].length,n=[...s.replace(/\s/g,'')].length;document.getElementById('countResult').textContent=msg(`Words: ${w} | Characters: ${c} | Characters without spaces: ${n}`,`الفاظ: ${w} | حروف: ${c} | اسپیس کے بغیر حروف: ${n}`);}
+function calcBMI(){const h=num('height'),w=num('weight'),r=document.getElementById('bmiResult');if(!(h>0&&w>0)){r.textContent=msg('Enter valid height and weight.','درست قد اور وزن درج کریں۔');return;}const bmi=w/((h/100)**2),cat=bmi<18.5?msg('Below the usual adult range','عام بالغ حد سے کم'):bmi<25?msg('Usual adult range','عام بالغ حد'):bmi<30?msg('Above the usual adult range','عام بالغ حد سے زیادہ'):msg('High range','زیادہ حد');r.textContent=msg(`Your BMI: ${bmi.toFixed(1)} — ${cat}.`,`آپ کا BMI: ${bmi.toFixed(1)} — ${cat}۔`);}
+function calcDateDiff(){const a=document.getElementById('startDate').value,b=document.getElementById('endDate').value,r=document.getElementById('dateResult');if(!a||!b){r.textContent=msg('Select both dates.','دونوں تاریخیں منتخب کریں۔');return;}const x=new Date(a+'T00:00:00Z'),y=new Date(b+'T00:00:00Z'),days=Math.abs(Math.round((y-x)/86400000));r.textContent=msg(`${days} days between the dates.`,`دونوں تاریخوں کے درمیان ${days} دن ہیں۔`);}
+const units={length:{m:1,km:1000,cm:.01,mm:.001,mi:1609.344,ft:.3048,in:.0254},weight:{kg:1,g:.001,mg:.000001,lb:.45359237,oz:.028349523125}};
+function updateUnits(){const type=document.getElementById('unitType').value,from=document.getElementById('unitFrom'),to=document.getElementById('unitTo');let opts=type==='temp'?['Celsius','Fahrenheit','Kelvin']:Object.keys(units[type]);from.innerHTML=to.innerHTML='';opts.forEach((u,i)=>{from.add(new Option(u,u));to.add(new Option(u,u))});if(opts.length>1)to.selectedIndex=1;}
+function convertUnit(){const type=document.getElementById('unitType').value,v=num('unitValue'),a=document.getElementById('unitFrom').value,b=document.getElementById('unitTo').value,r=document.getElementById('unitResult');if(document.getElementById('unitValue').value===''||!Number.isFinite(v)){r.textContent=msg('Enter a valid number.','درست عدد درج کریں۔');return;}let out;if(type==='temp'){let c=a==='Celsius'?v:a==='Fahrenheit'?(v-32)*5/9:v-273.15;out=b==='Celsius'?c:b==='Fahrenheit'?c*9/5+32:c+273.15;}else out=v*units[type][a]/units[type][b];r.textContent=`${v} ${a} = ${Number(out.toFixed(6))} ${b}`;}
+function makeQR(){const v=document.getElementById('qrText').value.trim(),r=document.getElementById('qrResult');if(!v){r.textContent=msg('Enter text or a URL first.','پہلے ٹیکسٹ یا لنک درج کریں۔');return;}const img=document.createElement('img');img.alt='Generated QR code';img.width=240;img.height=240;img.style.maxWidth='100%';img.src='https://api.qrserver.com/v1/create-qr-code/?size=240x240&data='+encodeURIComponent(v);img.onerror=()=>r.textContent=msg('QR service could not create the code. Please try again.','QR سروس کوڈ نہیں بنا سکی، دوبارہ کوشش کریں۔');r.innerHTML='';r.appendChild(img);const a=document.createElement('a');a.href=img.src;a.download='freetoolhub-qr.png';a.textContent=msg('Open / download QR image','QR تصویر کھولیں / ڈاؤن لوڈ کریں');a.style.display='block';a.style.marginTop='10px';a.target='_blank';a.rel='noopener';r.appendChild(a);}
+updateUnits();
 </script>
-
 </body>
 </html>
-
